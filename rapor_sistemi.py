@@ -79,7 +79,7 @@ def get_logo_png():
     return img_files[0] if img_files else None
 
 def load_scale_key():
- xlsx_files = [os.path.join(BASE_DIR, f) for f in os.listdir(BASE_DIR) if f.lower().endswith(".xlsx")]
+    xlsx_files = [os.path.join(BASE_DIR, f) for f in os.listdir(BASE_DIR) if f.lower().endswith(".xlsx")]
     df = pd.read_excel(xlsx_files[0])
     items = []
     for idx, row in df.iterrows():
@@ -904,3 +904,4 @@ if uploaded is not None:
                 mime="application/pdf",
                 key=f"dl_{idx}"
             )
+
