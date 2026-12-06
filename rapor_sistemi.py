@@ -23,7 +23,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT, TA_JUSTIFY
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-KEY_FILE = os.path.join(BASE_DIR, "Akademik başarı beklentisi ölçeği - yeni.xlsx")
+KEY_FILE = "Akademik başarının üretkenliği - yeni.xlsx"
 OUTPUT_DIR = os.path.join(BASE_DIR, "Olusturulan_Raporlar")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -64,7 +64,7 @@ def normalize_tr(text):
     return s
 
 def get_logo_png():
-    logo_png = os.path.join(BASE_DIR, "_patern_logo_v3.png")
+    logo_png = os.path.join(BASE_DIR, "_patern_logo_v2.png")
     if os.path.exists(logo_png):
         return logo_png
     all_files = os.listdir(BASE_DIR)
