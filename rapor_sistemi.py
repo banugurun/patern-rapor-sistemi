@@ -79,7 +79,8 @@ def get_logo_png():
     return img_files[0] if img_files else None
 
 def load_scale_key():
-    df = pd.read_excel(KEY_FILE)
+ xlsx_files = [os.path.join(BASE_DIR, f) for f in os.listdir(BASE_DIR) if f.lower().endswith(".xlsx")]
+    df = pd.read_excel(xlsx_files[0])
     items = []
     for idx, row in df.iterrows():
         q_text = str(row.iloc[1]).strip() if pd.notna(row.iloc[1]) else ""
