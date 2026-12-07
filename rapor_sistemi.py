@@ -867,11 +867,20 @@ if not st.session_state.auth:
 
 scale_items = load_scale_key()
 st.success(f"Ölçek anahtarı aktif ({len(scale_items)} madde yüklendi). Google Form yanıt dosyanızı aşağıdan yükleyin.")
+GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1mPxjAVK89tlMDszgBgX8djkiSwCGvkUPasC50KwxCUo/export?format=xlsx"
+uploaded = st.file_uploader("İsteğe Bağlı: Manuel Yanıt Dosyası Yükle (.xlsx veya .csv)", type=["xlsx", "csv"])
 
-uploaded = st.file_uploader("Google Formlar Yanıt Dosyasını Seçin (.xlsx veya .csv)", type=["xlsx", "csv"])
-
+resp_df = None
 if uploaded is not None:
     resp_df = pd.read_excel(uploaded) if uploaded.name.endswith(".xlsx") else pd.read_csv(uploaded)
+else:
+    try:
+        resp_df = pd.read_excel(GOOGLE_SHEET_URL)
+        st.info(f"Canlı Google E-Tablolar bağlantısı aktif ({len(resp_df)} öğrenci yanıtı otomatik yüklendi).")
+    except Exception:
+        st.warning("Canlı bağlantı kurulamadı, yukarıdan manuel Excel dosyası yükleyebilirsiniz.")
+
+if resp_df is not None:
     name_col = next((c for c in resp_df.columns if any(k in c.lower() for k in ["adı", "adi", "isim", "öğrenci", "ogrenci"])), resp_df.columns[2])
     branch_col = next((c for c in resp_df.columns if "şube" in c.lower() or "sube" in c.lower()), resp_df.columns[3])
     career_col = next((c for c in resp_df.columns if any(k in c.lower() for k in ["meslek", "hedef", "bölüm", "bolum"])), resp_df.columns[4] if len(resp_df.columns) > 4 else resp_df.columns[-1])
